@@ -356,3 +356,23 @@ backend; no push and no deploy today, local commits only.
   subject; kept until you ask, as before.
 - Proven: `bun test` 32, tsc, build, `next start` in headless Chrome (no console errors on 7 pages, every subject right
   in both languages), kit `web-check.mjs --pages 40` critical 0 high 0. Not pushed, not deployed.
+
+## Share images and More from VTX (3 Dec 2026)
+
+The owner, verbatim (through VTX Develop): "เรื่องภาพสำหรับพรีวิวเว็บต่าง ๆ … เรายังไม่เปลี่ยนภาพใหม่เลยนะ … และอีกเรื่องคือทุกเว็บมันน่าจะ
+ต้องมีแบบ เว็บในเครือ"; then "Mindloop + เว็บที่เปลี่ยนหน้าตาแล้ว" and "5 เว็บรวม Portfolio".
+
+- **Share image: same picture, lighter file.** The site still looks the way the card shows: `<Ta />`,
+  `> hello_world_`, the gradient name, the tagline, G's dark. Its facts still hold (web apps since 2017, 11 desktop
+  apps, built solo), so the look isn't redone. It was 333 KB, though, over the 300 KB a WhatsApp preview needs. A
+  256-colour PNG posterizes the photo, so it's JPEG at quality 90 now: 113 KB, the same picture. og:image and
+  twitter:image point at `/images/share-{en,th}.jpg` with og:image:type image/jpeg; scripts/brand-images.ts writes
+  JPEG from now on. The old PNGs stay unreferenced in public/images for a while, for caches that still ask for them.
+- **More from VTX / เว็บในเครือ VTX**, at the top of every page's footer: VTX Labs, VTX Studio, Mindloop, VTX CraftCV,
+  each with its line, the same list in the same order as the other four VTX webs (content/family-webs.ts). The maker
+  line (this site) is left out here. Plain links, same tab, no tracking. Thai pages link Studio and Mindloop at /th;
+  Labs and CraftCV have no Thai page. The footer's own VTX Labs and VTX Studio links went into the list.
+- **Studio's and Mindloop's links follow their languages:** both have been English at / and Thai at /th since 25 Nov
+  2026, so Thai pages now link their /th pages from the Live projects cards too. Studio's old /en link only
+  redirected.
+- **Not in the family list:** VTX Files, which isn't one of the owner's five webs, though it stays in Live projects.

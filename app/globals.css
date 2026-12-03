@@ -742,3 +742,17 @@ html .pv .o-hi,html .pv .gal-fig img,html .pv .ba,html .pv .o-pools,html .pv .p-
 .pv .o-core-t svg{width:22px;height:22px}
 }
 
+/* The VTX family webs, at the top of every page's footer (content/family-webs.ts): four plain links, each with its
+   own line. Four across on wide screens, two on tablets, one on phones. */
+.pv .p-fam{padding-block:30px 26px;border-top:1px solid var(--edge)}
+.pv .p-fam-h{font:500 12.5px/1.3 var(--fm);letter-spacing:.04em;color:#a9b0ff}
+[data-theme=light] .pv .p-fam-h{color:#4f5ae0}
+.pv .p-fam ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.pv .p-fam a{display:flex;flex-direction:column;gap:4px;height:100%;min-height:44px;padding:14px 16px;border-radius:14px;background:var(--hover);box-shadow:inset 0 0 0 1px var(--edge);transition:box-shadow .16s var(--hov),background-color .16s var(--hov)}
+.pv .p-fam a:hover{box-shadow:inset 0 0 0 1px var(--edge2);background:color-mix(in srgb,var(--hover) 60%,var(--card2))}
+.pv .p-fam b{font:600 15px/1.3 var(--fh);color:var(--ink)}
+.pv .p-fam span{font-size:13.5px;line-height:1.5;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.pv .p-fam a{transition:none}}
+@container (max-width:900px){.pv .p-fam ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:640px){.pv .p-fam ul{grid-template-columns:minmax(0,1fr)}}
+

@@ -6,7 +6,7 @@
  *   bun run build && bun run start -p 3123     (in another terminal)
  *   bun scripts/brand-images.ts http://127.0.0.1:3123
  *
- * Writes public/images/share-en.png, public/images/share-th.png, app/favicon.ico (16, 32, 48), app/icon.png (192),
+ * Writes public/images/share-en.jpg, public/images/share-th.jpg, app/favicon.ico (16, 32, 48), app/icon.png (192),
  * app/apple-icon.png and public/apple-touch-icon.png (180). The images are committed; Vercel's build doesn't draw them.
  */
 import { spawn } from "node:child_process";
@@ -55,7 +55,7 @@ const send = (method: string, params: object = {}) =>
 const evalJs = async (expr: string) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
 
 /** Loads the page in that language (for its fonts), puts `html` in place of everything, and returns a PNG. */
-async function draw(lang: Lang, w: number, h: number, html: string): Promise<Buffer> {
+async function draw(lang: Lang, w: number, h: number, html: string, jpeg = false): Promise<Buffer> {
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
   await send("Emulation.setDefaultBackgroundColorOverride", { color: { r: 0, g: 0, b: 0, a: 0 } });
   await send("Page.navigate", { url: `${BASE}${lang === "th" ? "/th" : "/"}` });
@@ -69,7 +69,8 @@ async function draw(lang: Lang, w: number, h: number, html: string): Promise<Buf
     await new Promise((r) => setTimeout(r, 400));
     await document.fonts.ready;
   })()`);
-  const shot = await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
+  // the share cards are JPEG (a photo: under 300 KB at quality 90, where PNG was 333 KB); the icons stay PNG
+  const shot = await send("Page.captureScreenshot", { format: jpeg ? "jpeg" : "png", ...(jpeg ? { quality: 90 } : {}), clip: { x: 0, y: 0, width: w, height: h, scale: 1 } });
   return Buffer.from(shot.result!.data!, "base64");
 }
 
@@ -143,7 +144,7 @@ function ico(pngs: { size: number; png: Buffer }[]): Buffer {
 
 await send("Page.enable");
 for (const lang of ["en", "th"] as const) {
-  writeFileSync(join(ROOT, "public", "images", `share-${lang}.png`), await draw(lang, 1200, 630, card(lang)));
+  writeFileSync(join(ROOT, "public", "images", `share-${lang}.jpg`), await draw(lang, 1200, 630, card(lang), true));
   console.log("share", lang);
 }
 const sizes = [16, 32, 48];

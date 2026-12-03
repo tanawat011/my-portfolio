@@ -28,6 +28,7 @@ that every file it points at exists.
 |---|---|
 | `content/home.ts` | the home page's words in English and Thai (his voice, the Fun Facts jokes) |
 | `content/site.ts` | shared words, the links, the real figures |
+| `content/family-webs.ts` | "More from VTX" in the footer: the same list lives in all five VTX webs, and they change together |
 | `content/apps.ts` | the eleven apps, the four case pages, the before → after pairs |
 | `components/Home.tsx`, `CasePage.tsx` | the two page layouts |
 | `components/Motion.tsx` | the moving parts: the story rail, before → after, the gallery, the reading line |
@@ -46,7 +47,7 @@ Vercel's build can't make these, so they are committed. Re-run the script when i
 |---|---|---|
 | `python3 -I -B scripts/cv-meta.py` | `content/cvs.json`, `public/cv/*.jpg` | a resume PDF changes (a test fails until you do) |
 | `python3 -I -B scripts/night-commits.py <folder holding the VTX repos>` | `content/night-commits.json` | you want a fresh "after midnight" figure |
-| `bun scripts/brand-images.ts http://127.0.0.1:3123` | the share images and icons | the name, tagline, app count or look changes (needs the built site running) |
+| `bun scripts/brand-images.ts http://127.0.0.1:3123` | the share images (JPEG) and icons | the name, tagline, app count or look changes (needs the built site running) |
 | `node scripts/stack-icons.mjs <simple-icons package> [<tanawat011 repo>]` | `content/stack-icons.ts`, and the profile's `assets/stack/` badges | the core stack changes (untar `npm pack simple-icons` for the first argument) |
 
 Deploys happen by hand, on the owner's word only. `vercel.json` turns Vercel's git auto-deploy off

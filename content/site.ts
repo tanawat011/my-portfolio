@@ -45,11 +45,12 @@ export const LINKS = {
   line: "https://line.me/ti/p/zl5L3eSW0B",
   labs: "https://vtxlabs.app",
   craftcv: "https://craftcv.vtxlabs.app",
-  // live 19 Nov 2026 (owner: "อย่าลืมเอา https://studio.vtxlabs.app/ ไปแปะใน port"); Thai at /, English at /en
+  // live 19 Nov 2026 (owner: "อย่าลืมเอา https://studio.vtxlabs.app/ ไปแปะใน port"); English at /, Thai at /th (checked 3 Dec 2026)
   studio: "https://studio.vtxlabs.app/",
-  studioEn: "https://studio.vtxlabs.app/en",
-  // live 20 Nov 2026 (owner: "เสร็จ deploy แล้วไปแปะใน portfolio labs ได้เลยคับ"); Thai only
+  studioTh: "https://studio.vtxlabs.app/th",
+  // live 20 Nov 2026 (owner: "เสร็จ deploy แล้วไปแปะใน portfolio labs ได้เลยคับ"); English at /, Thai at /th
   mindloop: "https://mindloop.vtxlabs.app/",
+  mindloopTh: "https://mindloop.vtxlabs.app/th",
   // live 26 Nov 2026 (its own site since the owner's "B", split out of VTX Labs); English and Thai on one address
   files: "https://files.vtxlabs.app/",
 } as const;
@@ -70,20 +71,20 @@ export const CVS = [
 
 /**
  * The web apps that are live today (11A): VTX Labs and CraftCV, VTX Studio since 19 Nov 2026 (checked: 200, its own
- * title and pitch, Thai at / and English at /en) and Mindloop since 20 Nov 2026 (checked: 200, its own title; English at / and Thai at /th since 25 Nov 2026).
- * `urlEn`: the English page, where it has its own. Studio's words are its own pitch (its home and contact pages);
+ * title and pitch) and Mindloop since 20 Nov 2026 (checked: 200, its own title). Both are English at / and Thai at /th
+ * (checked 3 Dec 2026). `urlTh`: the Thai page, linked from Thai pages, where the web has its own. Studio's words are its own pitch (its home and contact pages);
  * Mindloop's line names lessons, not a count, so it doesn't go stale as lessons open (10 open on 25 Nov 2026). Each shot is the app's live home, dark and light.
  * VTX Files since 26 Nov 2026 (checked: 200 on every page, its own title). The owner (26 Nov): only My Projects is
  * picked; every other part shows everything there is.
  */
-export const WEB: readonly { id: string; name: string; url: string; urlEn?: string; host: string; shot: string | null; line: Text }[] = [
+export const WEB: readonly { id: string; name: string; url: string; urlTh?: string; host: string; shot: string | null; line: Text }[] = [
   { id: "labs", name: "VTX Labs", url: LINKS.labs, host: "vtxlabs.app", shot: "labs-1",
     line: { en: "Free developer tools in the browser, and the whole VTX family in one place.", th: "เครื่องมือฟรีสำหรับ developer ที่ใช้ในเบราว์เซอร์ และแอปทั้งครอบครัว VTX ในที่เดียว" } },
   { id: "craftcv", name: "CraftCV", url: LINKS.craftcv, host: "craftcv.vtxlabs.app", shot: "craftcv-1",
     line: { en: "Build a resume in your browser and export it as a PDF or PNG. Free, no account, and your CVs stay in your browser.", th: "สร้าง resume ในเบราว์เซอร์ แล้ว export เป็น PDF หรือ PNG ฟรี ไม่ต้องมีบัญชี และ CV อยู่ในเบราว์เซอร์ของคุณเท่านั้น" } },
-  { id: "studio", name: "VTX Studio", url: LINKS.studio, urlEn: LINKS.studioEn, host: "studio.vtxlabs.app", shot: "studio-1",
+  { id: "studio", name: "VTX Studio", url: LINKS.studio, urlTh: LINKS.studioTh, host: "studio.vtxlabs.app", shot: "studio-1",
     line: { en: "Back-office systems, web apps, mobile apps and LINE bots for businesses, from design to handover with documentation. Reach it by email; LINE is coming.", th: "ระบบหลังบ้าน เว็บแอป แอปมือถือ และ LINE bot สำหรับธุรกิจ ตั้งแต่ออกแบบจนส่งมอบพร้อมเอกสาร ติดต่อทางอีเมล LINE เร็ว ๆ นี้" } },
-  { id: "mindloop", name: "Mindloop", url: LINKS.mindloop, host: "mindloop.vtxlabs.app", shot: "mindloop-1",
+  { id: "mindloop", name: "Mindloop", url: LINKS.mindloop, urlTh: LINKS.mindloopTh, host: "mindloop.vtxlabs.app", shot: "mindloop-1",
     line: { en: "Relearn full-stack fundamentals through animations you can play with, plus spaced-repetition review (FSRS), in English and Thai. The lessons so far run from HTTP and the event loop to load balancing, VMs vs containers and OOP; more topics are on the way.", th: "เว็บทบทวนพื้นฐาน fullstack ด้วยภาพที่ขยับและลองเล่นได้ พร้อมการทบทวนแบบเว้นระยะ (FSRS) มีทั้งไทยและอังกฤษ ตอนนี้มีตั้งแต่ HTTP, event loop ไปจนถึง load balancer, VM กับ container และ OOP แล้วยังมีหัวข้ออื่นตามมาอีก" } },
   { id: "files", name: "VTX Files", url: LINKS.files, host: "files.vtxlabs.app", shot: "files-1",
     line: { en: "PDF and image tools that stay on your device: merge, split and compress PDFs; resize, convert and clean up photos. Your files open in the browser tab and are not uploaded.", th: "เครื่องมือ PDF และรูปภาพที่ไฟล์ไม่ออกจากเครื่องคุณ รวม แยก บีบอัด PDF ย่อขนาด แปลง และเก็บกวาดรูป ไฟล์เปิดในแท็บเบราว์เซอร์ ไม่ถูกอัปโหลด" } },

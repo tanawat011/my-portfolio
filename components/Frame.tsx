@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FAMILY_HEADING, FAMILY_WEBS, familyHref } from "@/content/family-webs";
 import { FOOT } from "@/content/home";
 import { feedbackMailto, href, LINKS, NAME, otherLang, T, type Lang } from "@/content/site";
 import { MenuButton } from "./MenuButton";
@@ -61,6 +62,22 @@ export function Footer({ lang, path }: { lang: Lang; path: string }) {
   return (
     <footer className="p-ft">
       <div className="p-in">
+        {/* the VTX family webs: the same list on all five (content/family-webs.ts) */}
+        <nav className="p-fam" aria-labelledby="fam-h">
+          <h2 className="p-fam-h" id="fam-h">
+            {FAMILY_HEADING[lang]}
+          </h2>
+          <ul>
+            {FAMILY_WEBS.map((w) => (
+              <li key={w.id}>
+                <a href={familyHref(w, lang)}>
+                  <b>{w.name}</b>
+                  <span>{w.line[lang]}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="p-ft-in">
           <Link className="o-logo" href={href(lang, "/")} title={T.home[lang]}>
             <Ta />
@@ -74,8 +91,6 @@ export function Footer({ lang, path }: { lang: Lang; path: string }) {
             <a href={LINKS.linkedin}>LinkedIn</a>
             <a href={`mailto:${LINKS.email}`}>Email</a>
             <a href={LINKS.line}>LINE</a>
-            <a href={LINKS.labs}>VTX Labs</a>
-            <a href={lang === "en" ? LINKS.studioEn : LINKS.studio}>VTX Studio</a>
             <Link href={href(lang, "/privacy")}>{T.privacy[lang]}</Link>
             <a href={feedbackMailto(lang, path)}>{T.feedback[lang]}</a>
           </nav>

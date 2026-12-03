@@ -424,7 +424,7 @@ export async function Home({ lang }: { lang: Lang }) {
                       {LIVE.live[lang]} · {w.host}
                     </p>
                   </div>
-                  <a className="stretch" href={lang === "en" && w.urlEn ? w.urlEn : w.url} aria-label={`${w.name}: ${w.host}`} />
+                  <a className="stretch" href={lang === "th" && w.urlTh ? w.urlTh : w.url} aria-label={`${w.name}: ${w.host}`} />
                 </li>
               ))}
             </ul>

@@ -188,15 +188,31 @@ test("round 3b: the share images and icons are there, at their sizes", () => {
     expect(b.subarray(1, 4).toString()).toBe("PNG");
     return [b.readUInt32BE(16), b.readUInt32BE(20)];
   };
-  expect(png("public/images/share-en.png")).toEqual([1200, 630]);
-  expect(png("public/images/share-th.png")).toEqual([1200, 630]);
+  // the share cards are JPEG since 3 Dec 2026: 1200×630 and under 300 KB (WhatsApp shows no preview above that)
+  const jpg = (p: string) => {
+    const b = readFileSync(join(import.meta.dir, "..", p));
+    expect([b[0], b[1]]).toEqual([0xff, 0xd8]);
+    for (let i = 2; i < b.length; ) {
+      const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xc3) return { size: [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)], bytes: b.length };
+      i += 2 + len;
+    }
+    throw new Error(`no frame header in ${p}`);
+  };
+  for (const l of ["en", "th"]) {
+    const j = jpg(`public/images/share-${l}.jpg`);
+    expect(j.size).toEqual([1200, 630]);
+    expect(j.bytes).toBeLessThan(300 * 1024);
+  }
   expect(png("app/icon.png")).toEqual([192, 192]);
   expect(png("app/apple-icon.png")).toEqual([180, 180]);
   expect(png("public/apple-touch-icon.png")).toEqual([180, 180]);
   const ico = readFileSync(join(import.meta.dir, "..", "app/favicon.ico"));
   expect(ico.readUInt16LE(4)).toBe(3);
   expect([0, 1, 2].map((i) => ico.readUInt8(6 + 16 * i))).toEqual([16, 32, 48]);
-  expect(readFileSync(join(import.meta.dir, "..", "lib/meta.ts"), "utf8")).toContain("/images/share-${lang}.png");
+  const meta = readFileSync(join(import.meta.dir, "..", "lib/meta.ts"), "utf8");
+  expect(meta).toContain("/images/share-${lang}.jpg");
+  expect(meta).toContain('type: "image/jpeg"');
 });
 
 test("round 3b: one failed release read hides the whole strip; a 404 just means no release yet", async () => {
@@ -326,14 +342,15 @@ test("VTX Studio is live: a real card with its link, nothing left saying opening
   const { LIVE } = await import("../content/home");
   const studio = WEB.find((w) => w.id === "studio")!;
   expect(studio.url).toBe("https://studio.vtxlabs.app/");
-  expect(studio.urlEn).toBe("https://studio.vtxlabs.app/en");
+  expect(studio.urlTh).toBe("https://studio.vtxlabs.app/th"); // English at /, Thai at /th (checked 3 Dec 2026)
   expect(studio.host).toBe("studio.vtxlabs.app");
   expect(studio.line.en).toContain("Back-office systems, web apps, mobile apps and LINE bots");
   expect(LIVE.tags.studio).toEqual(["Next.js", "React", "TypeScript", "three.js"]);
   const words = JSON.stringify([T, STORY, LIVE, WEB]);
   expect(words).not.toMatch(/opening soon|กำลังจะเปิด|\(and one opening/);
+  // the footer links Studio through the family list now (content/family-webs.ts)
   const frame = readFileSync(join(import.meta.dir, "..", "components/Frame.tsx"), "utf8");
-  expect(frame).toContain("LINKS.studioEn : LINKS.studio");
+  expect(frame).toContain("FAMILY_WEBS.map");
 });
 
 test("last notes: links to a place on the page glide there, jump under Reduce motion, and move focus", () => {
@@ -432,7 +449,7 @@ test("Mindloop is live: a card with its link, described as it is (lessons named,
   const { LIVE } = await import("../content/home");
   const m = WEB.find((w) => w.id === "mindloop")!;
   expect(m.url).toBe("https://mindloop.vtxlabs.app/");
-  expect(m.urlEn).toBeUndefined(); // English at /, Thai at /th since 25 Nov 2026: the one link is the English home
+  expect(m.urlTh).toBe("https://mindloop.vtxlabs.app/th"); // English at /, Thai at /th: Thai pages link the Thai one
   expect(m.line.en).toContain("The lessons so far run from HTTP");
   expect(m.line.en).toContain("more topics are on the way");
   expect(m.line.th).toContain("ยังมีหัวข้ออื่นตามมาอีก");
@@ -492,3 +509,36 @@ test("Silva is a preview download since 0.12.0 (owner, 26 Nov 2026): its case pa
   for (const s of c.shots) if (pro.test(s.x.en)) { expect(s.x.en).toContain("A Pro feature, coming later."); expect(s.x.th).toContain("ฟีเจอร์ Pro ที่จะมาทีหลัง"); }
   for (const f of c.feats) if (/bisect|worktree/i.test(f.en)) { expect(f.en).toMatch(/^Coming later in Pro:/); expect(f.th).toMatch(/^จะมาทีหลังในตัว Pro:/); }
 });
+
+test("More from VTX: the same four webs, names and addresses as the other four VTX webs list them", async () => {
+  // owner, 3 Dec 2026: "ทุกเว็บมันน่าจะต้องมีแบบ เว็บในเครือ" and "5 เว็บรวม Portfolio"
+  const { FAMILY_WEBS, FAMILY_MAKER, FAMILY_HEADING, familyHref } = await import("../content/family-webs");
+  expect(FAMILY_HEADING).toEqual({ en: "More from VTX", th: "เว็บในเครือ VTX" });
+  expect(FAMILY_WEBS.map((w) => [w.name, w.url])).toEqual([
+    ["VTX Labs", "https://vtxlabs.app"],
+    ["VTX Studio", "https://studio.vtxlabs.app"],
+    ["Mindloop", "https://mindloop.vtxlabs.app"],
+    ["VTX CraftCV", "https://craftcv.vtxlabs.app"],
+  ]);
+  expect(FAMILY_WEBS.map((w) => w.line.en)).toEqual(["Free tools in your browser, and the VTX apps", "Back-office systems, web apps and mobile apps, made to order", "Fullstack basics you can watch and play with", "Write your CV in your browser, no account"]);
+  expect(FAMILY_WEBS.map((w) => w.line.th)).toEqual(["เครื่องมือฟรีในเบราว์เซอร์ และแอปของ VTX", "รับทำระบบหลังบ้าน เว็บ และแอปมือถือ", "ทวนพื้นฐาน fullstack แบบเห็นภาพ", "เขียน CV ในเบราว์เซอร์ ไม่ต้องมีบัญชี"]);
+  // a Thai page links a Thai page only where the web has one (Studio and Mindloop); English pages link the home
+  expect(FAMILY_WEBS.map((w) => familyHref(w, "th"))).toEqual(["https://vtxlabs.app", "https://studio.vtxlabs.app/th", "https://mindloop.vtxlabs.app/th", "https://craftcv.vtxlabs.app"]);
+  expect(FAMILY_WEBS.map((w) => familyHref(w, "en"))).toEqual(FAMILY_WEBS.map((w) => w.url));
+  // the maker line is this site: the other webs show it, this one doesn't
+  expect(FAMILY_MAKER.url).toBe("https://tanawat.dev");
+  const frame = readFileSync(join(import.meta.dir, "..", "components/Frame.tsx"), "utf8");
+  expect(frame).toContain("FAMILY_WEBS.map");
+  expect(frame).not.toContain("FAMILY_MAKER");
+  // plain links: no tracking parameters, no new tabs; only public webs, nothing private
+  const all = JSON.stringify(FAMILY_WEBS);
+  expect(all).not.toMatch(/[?&](utm_|ref=|fbclid|gclid)/);
+  expect(all).not.toMatch(/my-home-sphere|brew-tally|home sphere|brew tally/i);
+  const footer = frame.slice(frame.indexOf("export function Footer"));
+  expect(footer.slice(footer.indexOf("p-fam"), footer.indexOf("p-ft-in"))).not.toMatch(/target=|rel=/);
+  // the header says the list lives in all five webs and changes with them
+  const src = readFileSync(join(import.meta.dir, "..", "content/family-webs.ts"), "utf8");
+  expect(src).toContain("lives in all five VTX webs");
+  expect(src).toContain("They change together");
+});
+
